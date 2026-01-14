@@ -1,0 +1,15 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/classes/page": "/classes",
+  "/contact/page": "/contact",
+  "/enroll/page": "/enroll",
+  "/events/page": "/events",
+  "/faq/page": "/faq",
+  "/instructors/page": "/instructors",
+  "/page": "/",
+  "/privacy/page": "/privacy",
+  "/terms/page": "/terms",
+  "/trial/page": "/trial"
+}

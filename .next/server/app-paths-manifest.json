@@ -1,0 +1,15 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/about/page": "app/about/page.js",
+  "/classes/page": "app/classes/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/enroll/page": "app/enroll/page.js",
+  "/events/page": "app/events/page.js",
+  "/faq/page": "app/faq/page.js",
+  "/instructors/page": "app/instructors/page.js",
+  "/page": "app/page.js",
+  "/privacy/page": "app/privacy/page.js",
+  "/terms/page": "app/terms/page.js",
+  "/trial/page": "app/trial/page.js"
+}

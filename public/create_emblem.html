@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Emblem</title>
+</head>
+<body>
+<canvas id="canvas" width="400" height="400"></canvas>
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+// Background
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(0, 0, 400, 400);
+
+// Outer circle
+ctx.strokeStyle = '#1e4fa3';
+ctx.lineWidth = 3;
+ctx.beginPath();
+ctx.arc(200, 200, 190, 0, Math.PI * 2);
+ctx.stroke();
+
+// Inner circle
+ctx.strokeStyle = '#2563eb';
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.arc(200, 200, 170, 0, Math.PI * 2);
+ctx.stroke();
+
+// Letter V
+ctx.fillStyle = '#1e4fa3';
+ctx.font = 'bold 100px Arial';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillText('VDC', 200, 200);
+
+// Save as PNG
+canvas.toBlob(blob => {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'emblem.png';
+  a.click();
+});
+</script>
+</body>
+</html>
