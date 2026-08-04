@@ -1,202 +1,181 @@
 import Link from 'next/link'
+import { Check } from 'lucide-react'
+import TrialBookingForm from '@/components/TrialBookingForm'
+
+const steps = [
+  {
+    number: '1',
+    title: 'Choose an age group',
+    desc: 'Pick the range that fits the dancer so we can suggest the right class.',
+  },
+  {
+    number: '2',
+    title: 'Pick a style',
+    desc: 'Ballet, jazz, hip hop, and more — or let us recommend a starting point.',
+  },
+  {
+    number: '3',
+    title: 'Confirm your spot',
+    desc: 'Share contact details and we will follow up with class options.',
+  },
+] as const
+
+const expectItems = [
+  'Meet the instructor and classmates',
+  'Learn foundational technique in your style',
+  'Try class in a supportive studio environment',
+  'Get clear info on enrollment options',
+] as const
+
+const bringItems = [
+  'Comfortable athletic or dance clothes',
+  'Dance shoes if you have them (we can advise)',
+  'A water bottle',
+  'Curiosity and an open mind',
+] as const
+
+function Checklist({ items, label }: { items: readonly string[]; label: string }) {
+  return (
+    <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <h3 className="text-lg font-bold text-primary">{label}</h3>
+      <ul className="mt-4 space-y-3">
+        {items.map((item) => (
+          <li key={item} className="flex items-start gap-3 text-gray-700">
+            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export default function TrialPage() {
   return (
     <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-r from-primary to-secondary text-white py-12 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 animate-fade-in">Book Your Free Trial Class</h1>
-          <p className="text-xl text-white/90 animate-fade-in">No credit card required • Low commitment • Join our community</p>
+      <section className="relative overflow-hidden bg-gradient-to-r from-primary to-secondary text-white">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-20"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 20% 20%, white 0, transparent 35%), radial-gradient(circle at 80% 0%, white 0, transparent 28%)',
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/80">
+              Free first class
+            </p>
+            <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">
+              Book your free trial class
+            </h1>
+            <p className="mt-4 text-lg text-white/90 md:text-xl">
+              No credit card. No long-term commitment. Just come dance with us in Greenwood.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#form"
+                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-6 py-3 font-bold text-primary transition hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Start registration
+              </a>
+              <a
+                href="tel:+13176812424"
+                className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-white/70 px-6 py-3 font-bold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Call (317) 681-2424
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Trial Flow */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Steps */}
-          <div className="grid md:grid-cols-3 gap-8 mb-16 animate-stagger">
-            {[
-              {
-                number: '1',
-                title: 'Choose Your Age',
-                desc: 'Select the age group that fits your needs',
-              },
-              {
-                number: '2',
-                title: 'Pick a Class',
-                desc: 'Browse styles and schedules that work for you',
-              },
-              {
-                number: '3',
-                title: 'Confirm Your Spot',
-                desc: 'Fill out our quick form and you\'re set!',
-              },
-            ].map((step, i) => (
-              <div key={i} className="text-center">
-                <div className="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center text-2xl font-bold mb-4 mx-auto hover-lift">
+      <section className="border-b border-gray-100 bg-slate-50 py-12 md:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
+            {steps.map((step, index) => (
+              <li key={step.number} className="relative text-center md:text-left">
+                {index < steps.length - 1 ? (
+                  <span
+                    className="pointer-events-none absolute left-[calc(50%+2.5rem)] top-8 hidden h-px w-[calc(100%-2.5rem)] bg-primary/20 md:block"
+                    aria-hidden="true"
+                  />
+                ) : null}
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-xl font-bold text-white md:mx-0">
+                  <span className="sr-only">Step </span>
                   {step.number}
                 </div>
-                <h3 className="font-bold text-lg mb-2">{step.title}</h3>
-                <p className="text-gray-600">{step.desc}</p>
-              </div>
+                <h2 className="text-lg font-bold text-gray-900">{step.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-gray-600">{step.desc}</p>
+              </li>
             ))}
-          </div>
+          </ol>
+        </div>
+      </section>
 
-          {/* Form Section */}
-          <div className="bg-gray-50 rounded-2xl p-8 md:p-12 mb-12 animate-fade-in" id="form">
-            <h2 className="text-3xl font-bold mb-8 animate-fade-in">Quick Registration</h2>
-
-            <form className="space-y-6">
-              {/* Age Group */}
-              <div>
-                <label className="block text-lg font-bold text-gray-900 mb-3">
-                  What age group? <span className="text-red-500">*</span>
-                </label>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                  {['3-5', '6-8', '9-12', '13-17', '18+'].map((age) => (
-                    <label key={age} className="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-primary transition">
-                      <input type="radio" name="age" value={age} className="w-4 h-4" />
-                      <span className="font-semibold">{age}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Style Preference */}
-              <div>
-                <label className="block text-lg font-bold text-gray-900 mb-3">
-                  What style interests you? <span className="text-red-500">*</span>
-                </label>
-                <div className="space-y-2">
-                  {['Ballet', 'Jazz', 'Hip Hop', 'Contemporary', 'Zumba', 'Not sure - suggest one!'].map((style) => (
-                    <label key={style} className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 transition">
-                      <input type="radio" name="style" value={style} className="w-4 h-4" />
-                      <span>{style}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Student/Parent Name */}
-              <div>
-                <label className="block text-lg font-bold text-gray-900 mb-2">
-                  Student Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  placeholder="First and last name"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
-                  required
-                />
-              </div>
-
-              {/* Parent Email */}
-              <div>
-                <label className="block text-lg font-bold text-gray-900 mb-2">
-                  Parent/Guardian Email <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="email"
-                  placeholder="your@email.com"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
-                  required
-                />
-              </div>
-
-              {/* Phone */}
-              <div>
-                <label className="block text-lg font-bold text-gray-900 mb-2">
-                  Phone Number <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="tel"
-                  placeholder="(XXX) XXX-XXXX"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
-                  required
-                />
-              </div>
-
-              {/* Message */}
-              <div>
-                <label className="block text-lg font-bold text-gray-900 mb-2">
-                  Anything we should know? (Optional)
-                </label>
-                <textarea
-                  placeholder="Any experience, injuries, or questions..."
-                  rows={4}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none resize-none"
-                />
-              </div>
-
-              {/* Terms */}
-              <label className="flex items-start gap-3 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <input type="checkbox" className="w-4 h-4 mt-1" required />
-                <span className="text-sm text-gray-700">
-                  I agree to the <Link href="/terms" className="text-primary font-bold hover:underline">Terms of Service</Link> and <Link href="/privacy" className="text-primary font-bold hover:underline">Privacy Policy</Link>
-                </span>
-              </label>
-
-              {/* Submit */}
-              <button
-                type="submit"
-                className="w-full px-6 py-4 bg-primary text-white font-bold rounded-lg hover:bg-secondary transition text-lg"
-              >
-                Book My Free Trial Class →
-              </button>
-            </form>
-
-            <div className="mt-8 p-4 bg-green-50 border border-green-200 rounded-lg">
-              <p className="text-green-900 font-semibold">
-                ✓ After booking, we'll email you a confirmation within 2 hours with all the details!
+      <section className="py-14 md:py-20">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:gap-12 lg:px-8">
+          <aside className="space-y-6 lg:pt-2">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 md:text-3xl">Come try a class</h2>
+              <p className="mt-3 text-gray-600">
+                Your trial is complimentary. After class we will share scheduling options if you want
+                to keep going — no pressure either way.
               </p>
             </div>
-          </div>
 
-          {/* Info Boxes */}
-          <div className="grid md:grid-cols-2 gap-6 mb-12 animate-stagger">
-            <div className="bg-white border-2 border-primary rounded-xl p-6 hover-lift">
-              <h3 className="font-bold text-lg text-primary mb-3">What to Expect</h3>
-              <ul className="space-y-2 text-gray-700">
-                <li>✓ Meet our instructor and students</li>
-                <li>✓ Learn basic techniques in your style</li>
-                <li>✓ Have fun in a supportive environment</li>
-                <li>✓ Get info about enrollment options</li>
-              </ul>
+            <Checklist label="What to expect" items={expectItems} />
+            <Checklist label="What to bring" items={bringItems} />
+
+            <div className="rounded-xl border border-gray-200 bg-slate-50 p-6">
+              <h3 className="font-bold text-gray-900">Questions before you book?</h3>
+              <p className="mt-2 text-sm text-gray-600">
+                Call{' '}
+                <a
+                  href="tel:+13176812424"
+                  className="font-bold text-primary underline-offset-2 hover:underline"
+                >
+                  (317) 681-2424
+                </a>{' '}
+                or{' '}
+                <a
+                  href="mailto:taylor@vandydancecompany.com"
+                  className="font-bold text-primary underline-offset-2 hover:underline"
+                >
+                  email us
+                </a>
+                . We typically respond within 2 hours during studio hours.
+              </p>
+              <p className="mt-4 text-sm text-gray-600">
+                Prefer the full enrollment path?{" "}
+                <Link href="/enroll" className="font-bold text-primary underline-offset-2 hover:underline">
+                  See how enrollment works
+                </Link>
+                .
+              </p>
             </div>
+          </aside>
 
-            <div className="bg-white border-2 border-primary rounded-xl p-6 hover-lift">
-              <h3 className="font-bold text-lg text-primary mb-3">What to Bring</h3>
-              <ul className="space-y-2 text-gray-700">
-                <li>✓ Dance clothes (comfortable athletic wear)</li>
-                <li>✓ Dance shoes (or we can advise)</li>
-                <li>✓ Water bottle</li>
-                <li>✓ Enthusiasm & openness to learn!</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Contact */}
-          <div className="text-center bg-gray-50 rounded-xl p-8">
-            <h3 className="font-bold text-lg mb-3">Questions?</h3>
-            <p className="text-gray-600 mb-6">
-              Give us a call at <a href="tel:+13176812424" className="text-primary font-bold hover:underline">(317) 681-2424</a> or <a href="mailto:taylor@vandydancecompany.com" className="text-primary font-bold hover:underline">email us</a>
-            </p>
-            <p className="text-sm text-gray-500">We respond to all inquiries within 2 hours</p>
+          <div id="form" className="scroll-mt-24">
+            <TrialBookingForm />
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-gradient-to-r from-primary to-secondary text-white py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 animate-fade-in">Ready to dance?</h2>
-          <p className="text-lg text-white/90 mb-8 animate-fade-in">Your first class is completely FREE • No commitment</p>
+      <section className="bg-gradient-to-r from-primary to-secondary py-14 text-white md:py-16">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold md:text-3xl">Ready when you are</h2>
+          <p className="mt-3 text-lg text-white/90">
+            Your first class is free. We will help you find the right fit.
+          </p>
           <a
             href="#form"
-            className="inline-block px-8 py-4 bg-white text-primary font-bold rounded-lg hover:bg-gray-100 transition text-lg hover-lift"
+            className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-8 py-3 text-lg font-bold text-primary transition hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            Book Your Trial Now ↑
+            Back to registration
           </a>
         </div>
       </section>
