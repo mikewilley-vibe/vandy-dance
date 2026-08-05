@@ -9,146 +9,141 @@ export default function PricingComparison() {
     { feature: 'Flexible Cancellation', monthly: true, package10: true, trial: false },
     { feature: 'Per-class Price', monthly: '$~16/class', package10: '$11.90/class', trial: 'FREE' },
     { feature: 'Commitment', monthly: 'Month-to-month', package10: '3 months', trial: 'None' },
-    { feature: 'Best For', monthly: 'Regular dancers', package10: 'Commitment lovers', trial: 'New students' },
+    { feature: 'Best For', monthly: 'Regular dancers', package10: 'Focused seasons', trial: 'New students' },
     { feature: 'Money-back Guarantee', monthly: true, package10: false, trial: false },
   ]
 
   const plans = [
-    { name: 'Trial Class', price: 'FREE', description: 'Perfect for first-time visitors', color: 'from-gray-100 to-gray-50', textColor: 'text-gray-700', buttonColor: 'bg-gray-600 hover:bg-gray-700' },
-    { name: 'Class Package', price: '$119', period: '10 classes', description: 'Great for trying multiple classes', color: 'from-[#1e4fa3] to-[#2563eb]', textColor: 'text-white', buttonColor: 'bg-white text-[#1e4fa3] hover:bg-gray-100', highlighted: true },
-    { name: 'Monthly Unlimited', price: '$69', period: '/month', description: 'Best value for committed dancers', color: 'from-[#2563eb] to-[#1e4fa3]', textColor: 'text-white', buttonColor: 'bg-white text-[#1e4fa3] hover:bg-gray-100' },
+    {
+      name: 'Trial Class',
+      price: 'Free',
+      description: 'Feel the room before you commit.',
+      href: '/trial',
+      cta: 'Book trial',
+      featured: false,
+    },
+    {
+      name: 'Class Package',
+      price: '$119',
+      period: '10 classes',
+      description: 'Ideal when you want flexibility.',
+      href: '/enroll',
+      cta: 'Get package',
+      featured: true,
+    },
+    {
+      name: 'Monthly Unlimited',
+      price: '$69',
+      period: '/month',
+      description: 'Best rhythm for regular dancers.',
+      href: '/enroll',
+      cta: 'Start monthly',
+      featured: false,
+    },
   ]
 
   return (
     <>
-      {/* Pricing Cards */}
-      <section className="py-16 px-4 bg-gradient-to-br from-blue-50 to-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 animate-fade-in">Choose Your Plan</h2>
-            <p className="text-lg text-gray-600">All plans include access to our community and supportive instructors</p>
+      <section className="section-pad bg-mist/40">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">Pricing</p>
+            <h2 className="display-title mt-3 text-3xl md:text-5xl">Choose a pace that fits</h2>
+            <p className="prose-body mt-4">
+              Every option includes caring instructors and a welcoming studio community.
+            </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-3">
-            {plans.map((plan, index) => (
+          <div className="mt-14 grid gap-6 md:grid-cols-3 animate-stagger">
+            {plans.map((plan) => (
               <div
                 key={plan.name}
-                className={`rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 animate-fade-in-up ${plan.highlighted ? 'md:scale-105 relative z-10' : ''}`}
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className={`flex flex-col border p-8 ${
+                  plan.featured
+                    ? 'border-navy bg-navy text-white'
+                    : 'border-navy/10 bg-white text-ink'
+                }`}
               >
-                {/* Card Background */}
-                <div className={`bg-gradient-to-br ${plan.color} p-8 relative overflow-hidden`}>
-                  {/* Decorative circles */}
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -mr-12 -mt-12"></div>
-                  <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full -ml-16 -mb-16"></div>
-
-                  {plan.highlighted && (
-                    <div className="absolute top-0 right-0 bg-yellow-400 text-gray-900 px-4 py-2 font-bold text-sm rounded-bl-lg">
-                      Most Popular
-                    </div>
+                {plan.featured && (
+                  <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-blush-soft">
+                    Most loved
+                  </p>
+                )}
+                <h3 className={`font-display text-2xl font-medium ${plan.featured ? 'text-white' : 'text-navy'}`}>
+                  {plan.name}
+                </h3>
+                <p className={`mt-2 text-sm ${plan.featured ? 'text-white/70' : 'text-muted'}`}>
+                  {plan.description}
+                </p>
+                <div className="mt-8">
+                  <p className="font-display text-4xl font-medium">{plan.price}</p>
+                  {plan.period && (
+                    <p className={`mt-1 text-sm ${plan.featured ? 'text-white/60' : 'text-muted'}`}>
+                      {plan.period}
+                    </p>
                   )}
-
-                  <div className="relative z-10">
-                    <h3 className={`text-2xl font-bold ${plan.textColor} mb-2`}>{plan.name}</h3>
-                    <p className={`text-sm opacity-90 ${plan.textColor} mb-6`}>{plan.description}</p>
-
-                    <div className="mb-8">
-                      <div className={`text-4xl font-bold ${plan.textColor}`}>{plan.price}</div>
-                      {plan.period && <div className={`text-sm opacity-80 ${plan.textColor}`}>{plan.period}</div>}
-                    </div>
-
-                    <Link
-                      href="/trial"
-                      className={`block w-full py-3 rounded-lg font-semibold text-center transition-colors duration-200 ${plan.buttonColor}`}
-                    >
-                      Get Started
-                    </Link>
-                  </div>
                 </div>
+                <Link
+                  href={plan.href}
+                  className={`mt-8 text-center ${plan.featured ? 'btn-on-dark' : 'btn-primary'}`}
+                >
+                  {plan.cta}
+                </Link>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Comparison Table */}
-      <section className="py-16 px-4 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <h3 className="text-3xl font-bold text-center mb-12 text-gray-900">Detailed Comparison</h3>
+      <section className="section-pad bg-paper">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h3 className="display-title text-center text-3xl md:text-4xl">Side-by-side</h3>
 
-          <div className="overflow-x-auto">
-            <table className="w-full">
+          <div className="mt-12 overflow-x-auto">
+            <table className="w-full min-w-[640px]">
               <thead>
-                <tr className="border-b-2 border-gray-200">
-                  <th className="text-left py-4 px-6 font-bold text-gray-900">Feature</th>
-                  <th className="text-center py-4 px-6 font-bold text-gray-900">Trial Class</th>
-                  <th className="text-center py-4 px-6 font-bold text-gray-900">10-Class Package</th>
-                  <th className="text-center py-4 px-6 font-bold text-gray-900">Monthly Unlimited</th>
+                <tr className="border-b border-navy/15">
+                  <th className="py-4 pr-6 text-left text-sm font-semibold text-ink">Feature</th>
+                  <th className="px-4 py-4 text-center text-sm font-semibold text-ink">Trial</th>
+                  <th className="px-4 py-4 text-center text-sm font-semibold text-ink">10-Class</th>
+                  <th className="px-4 py-4 text-center text-sm font-semibold text-ink">Monthly</th>
                 </tr>
               </thead>
               <tbody>
-                {comparison.map((row, i) => (
-                  <tr key={i} className="border-b border-gray-100 hover:bg-blue-50 transition-colors">
-                    <td className="py-4 px-6 font-semibold text-gray-900">{row.feature}</td>
-                    <td className="py-4 px-6 text-center">
-                      {typeof row.trial === 'boolean' ? (
-                        row.trial ? (
-                          <Check className="w-5 h-5 text-green-500 mx-auto" />
+                {comparison.map((row) => (
+                  <tr key={row.feature} className="border-b border-navy/10">
+                    <td className="py-4 pr-6 text-sm font-medium text-ink">{row.feature}</td>
+                    {[row.trial, row.package10, row.monthly].map((value, idx) => (
+                      <td key={idx} className="px-4 py-4 text-center text-sm">
+                        {typeof value === 'boolean' ? (
+                          value ? (
+                            <Check className="mx-auto h-5 w-5 text-navy" />
+                          ) : (
+                            <X className="mx-auto h-5 w-5 text-navy/20" />
+                          )
                         ) : (
-                          <X className="w-5 h-5 text-gray-300 mx-auto" />
-                        )
-                      ) : (
-                        <span className="text-gray-700 font-medium">{row.trial}</span>
-                      )}
-                    </td>
-                    <td className="py-4 px-6 text-center">
-                      {typeof row.package10 === 'boolean' ? (
-                        row.package10 ? (
-                          <Check className="w-5 h-5 text-green-500 mx-auto" />
-                        ) : (
-                          <X className="w-5 h-5 text-gray-300 mx-auto" />
-                        )
-                      ) : (
-                        <span className="text-gray-700 font-medium">{row.package10}</span>
-                      )}
-                    </td>
-                    <td className="py-4 px-6 text-center">
-                      {typeof row.monthly === 'boolean' ? (
-                        row.monthly ? (
-                          <Check className="w-5 h-5 text-green-500 mx-auto" />
-                        ) : (
-                          <X className="w-5 h-5 text-gray-300 mx-auto" />
-                        )
-                      ) : (
-                        <span className="text-gray-700 font-medium">{row.monthly}</span>
-                      )}
-                    </td>
+                          <span className="font-medium text-muted">{value}</span>
+                        )}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          {/* FAQ section */}
-          <div className="mt-16 bg-blue-50 rounded-xl p-8">
-            <h4 className="text-xl font-bold text-gray-900 mb-6">Questions about pricing?</h4>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <p className="font-semibold text-gray-900 mb-2">Can I switch plans?</p>
-                <p className="text-gray-700">Yes! You can upgrade or downgrade your plan at any time. We'll prorate the cost based on your current plan.</p>
-              </div>
-              <div>
-                <p className="font-semibold text-gray-900 mb-2">Do I need multiple styles?</p>
-                <p className="text-gray-700">Each plan is for one style. For multiple styles, you can purchase multiple plans or contact us for a discounted combo.</p>
-              </div>
-              <div>
-                <p className="font-semibold text-gray-900 mb-2">What about makeups?</p>
-                <p className="text-gray-700">Missed a class? Use our convenient online booking system to reschedule to another class within the month.</p>
-              </div>
-              <div>
-                <p className="font-semibold text-gray-900 mb-2">Are there sibling discounts?</p>
-                <p className="text-gray-700">Contact us at 317-681-2424 for information about family and sibling discounts on multiple plans.</p>
-              </div>
+          <div className="mt-14 grid gap-8 border border-navy/10 bg-white/60 p-8 md:grid-cols-2 md:p-10">
+            <div>
+              <p className="font-semibold text-navy">Can I switch plans?</p>
+              <p className="prose-body mt-2">
+                Yes — upgrade or change anytime. We’ll help you prorate fairly.
+              </p>
+            </div>
+            <div>
+              <p className="font-semibold text-navy">Sibling discounts?</p>
+              <p className="prose-body mt-2">
+                Call (317) 681-2424 for family pricing when more than one dancer enrolls.
+              </p>
             </div>
           </div>
         </div>

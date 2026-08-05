@@ -6,86 +6,76 @@ import { Calendar, Clock, MapPin } from 'lucide-react'
 
 export default function EventsPage() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-b from-[#1e4fa3] to-[#2563eb] text-white py-20">
-        <div className="max-w-4xl mx-auto px-4">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 animate-fade-in-up">Events & Performances</h1>
-          <p className="text-xl text-blue-100 mb-8">
-            Upcoming recitals, competitions, and special events at Vandy Dance Company
+    <div>
+      <section className="page-hero">
+        <div className="page-hero-inner max-w-4xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blush-soft">
+            Calendar
+          </p>
+          <h1 className="mt-4 font-display text-4xl font-medium tracking-tight md:text-6xl">
+            Events & performances
+          </h1>
+          <p className="mt-4 max-w-2xl text-lg text-white/80">
+            Recitals, competitions, camps, and special moments on the Vandy calendar.
           </p>
         </div>
       </section>
 
-      {/* Events Grid */}
-      <section className="py-20 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {events.map((event, index) => (
-              <div
+      <section className="section-pad bg-paper">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 animate-stagger">
+            {events.map((event) => (
+              <article
                 key={event.id}
-                className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 animate-fade-in-up"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="flex flex-col border border-navy/10 bg-white"
               >
-                {/* Event Type Badge */}
-                <div className="bg-gradient-to-r from-[#1e4fa3] to-[#2563eb] px-4 py-2">
-                  <span className="inline-block bg-white text-[#1e4fa3] px-3 py-1 rounded-full text-sm font-semibold">
+                <div className="border-b border-navy/10 px-6 py-4">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blush">
                     {event.type}
                   </span>
                 </div>
 
-                {/* Event Content */}
-                <div className="p-6">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">{event.name}</h3>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="font-display text-2xl font-medium text-navy">{event.name}</h3>
 
-                  <div className="space-y-3 mb-6">
+                  <div className="mt-5 space-y-3 text-sm text-muted">
                     <div className="flex items-start gap-3">
-                      <Calendar className="w-5 h-5 text-[#1e4fa3] mt-1 flex-shrink-0" />
-                      <span className="text-gray-700">{event.date}</span>
+                      <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-blush" />
+                      <span>{event.date}</span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <Clock className="w-5 h-5 text-[#1e4fa3] mt-1 flex-shrink-0" />
-                      <span className="text-gray-700">{event.time}</span>
+                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-blush" />
+                      <span>{event.time}</span>
                     </div>
                     <div className="flex items-start gap-3">
-                      <MapPin className="w-5 h-5 text-[#1e4fa3] mt-1 flex-shrink-0" />
-                      <span className="text-gray-700">{event.location}</span>
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blush" />
+                      <span>{event.location}</span>
                     </div>
                   </div>
 
-                  <p className="text-gray-600 mb-6">{event.description}</p>
+                  <p className="prose-body mt-5 flex-1 text-sm">{event.description}</p>
 
-                  {/* Countdown */}
-                  <div className="bg-blue-50 rounded-lg p-3 mb-6 text-center">
-                    <p className="text-sm text-gray-600">Coming in</p>
-                    <p className="text-2xl font-bold text-[#1e4fa3]">{event.daysUntil} days</p>
+                  <div className="mt-6 border-t border-navy/10 pt-4 text-center">
+                    <p className="text-xs uppercase tracking-[0.14em] text-muted">Coming in</p>
+                    <p className="mt-1 font-display text-3xl font-medium text-navy">
+                      {event.daysUntil} days
+                    </p>
                   </div>
-
-                  <Link
-                    href="/trial"
-                    className="block w-full bg-gradient-to-r from-[#1e4fa3] to-[#2563eb] text-white text-center py-2 rounded-lg font-semibold hover:shadow-lg transition-shadow duration-200"
-                  >
-                    Learn More
-                  </Link>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="bg-gradient-to-r from-[#1e4fa3] to-[#2563eb] text-white py-16 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">Don't Miss Out!</h2>
-          <p className="text-xl text-blue-100 mb-8">
-            Register for a trial class today and become part of the Vandy Dance family
+      <section className="bg-navy py-16 text-white">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <h2 className="font-display text-3xl font-medium md:text-4xl">Be part of what&apos;s next</h2>
+          <p className="mt-4 text-white/75">
+            Book a trial class and step into the Vandy Dance family.
           </p>
-          <Link
-            href="/trial"
-            className="inline-block bg-white text-[#1e4fa3] px-8 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors duration-200"
-          >
-            Book Your Trial
+          <Link href="/trial" className="btn-on-dark mt-8">
+            Book your trial
           </Link>
         </div>
       </section>

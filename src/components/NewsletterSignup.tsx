@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { Mail } from 'lucide-react'
 
 export default function NewsletterSignup() {
   const [email, setEmail] = useState('')
@@ -13,63 +12,53 @@ export default function NewsletterSignup() {
     setStatus('loading')
 
     try {
-      // Create a simple email notification (you can integrate with a service like SendGrid, Mailchimp, etc.)
-      // For now, we'll just show a success message
       setStatus('success')
-      setMessage('Thanks for subscribing! Check your email for updates.')
+      setMessage('Thanks for joining — we will keep you posted.')
       setEmail('')
 
       setTimeout(() => {
         setStatus('idle')
         setMessage('')
       }, 3000)
-    } catch (error) {
+    } catch {
       setStatus('error')
       setMessage('Something went wrong. Please try again.')
     }
   }
 
   return (
-    <section className="py-16 px-4 bg-gradient-to-r from-[#1e4fa3] to-[#2563eb] text-white">
-      <div className="max-w-2xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="inline-block bg-white/20 p-3 rounded-full mb-4">
-            <Mail className="w-6 h-6 text-white" />
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-3">Stay Updated</h2>
-          <p className="text-lg text-blue-100 mb-6">
-            Get news about upcoming performances, events, and special offers straight to your inbox
-          </p>
-        </div>
+    <section className="border-t border-navy/10 bg-mist/80 py-16 md:py-20">
+      <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
+        <p className="eyebrow">Studio notes</p>
+        <h2 className="display-title mt-3 text-3xl md:text-4xl">Stay close to what&apos;s next</h2>
+        <p className="prose-body mx-auto mt-3 max-w-md">
+          Recitals, camps, and quiet studio updates — sent only when it&apos;s worth opening.
+        </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+        <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-3 sm:flex-row">
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
+            placeholder="Your email"
             required
-            className="flex-1 px-4 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-white"
+            className="flex-1 rounded-md border border-navy/15 bg-white px-4 py-3 text-ink outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/15"
             disabled={status === 'loading'}
           />
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="px-8 py-3 bg-white text-[#1e4fa3] font-bold rounded-lg hover:bg-blue-50 transition-colors duration-200 disabled:opacity-50"
+            className="btn-primary disabled:opacity-50"
           >
-            {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
+            {status === 'loading' ? 'Subscribing…' : 'Subscribe'}
           </button>
         </form>
 
         {message && (
-          <div className={`mt-4 text-center text-sm ${status === 'success' ? 'text-green-100' : 'text-red-100'}`}>
+          <p className={`mt-4 text-sm ${status === 'success' ? 'text-navy' : 'text-blush'}`}>
             {message}
-          </div>
+          </p>
         )}
-
-        <p className="text-center text-sm text-blue-100 mt-4">
-          We'll never spam you. Unsubscribe anytime.
-        </p>
       </div>
     </section>
   )

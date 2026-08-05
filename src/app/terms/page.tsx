@@ -1,9 +1,10 @@
 export default function TermsPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-      <h1 className="text-4xl font-bold text-gray-900 mb-8">Terms of Service</h1>
+    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+      <p className="eyebrow">Legal</p>
+      <h1 className="display-title mt-3 mb-8 text-4xl md:text-5xl">Terms of Service</h1>
       
-      <div className="prose prose-lg max-w-none text-gray-700 space-y-6">
+      <div className="prose-body space-y-6 text-base">
         <p>
           <strong>Last Updated: January 9, 2025</strong>
         </p>

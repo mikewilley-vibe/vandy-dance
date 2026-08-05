@@ -26,9 +26,9 @@ type FormErrors = {
 }
 
 const fieldClass =
-  'w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:bg-gray-100'
+  'w-full rounded-md border border-navy/15 bg-white px-4 py-3 text-ink outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/15 disabled:cursor-not-allowed disabled:bg-mist'
 const errorFieldClass =
-  'w-full rounded-lg border border-red-400 bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-200'
+  'w-full rounded-md border border-blush bg-white px-4 py-3 text-ink outline-none transition focus:border-blush focus:ring-2 focus:ring-blush/20'
 
 export default function TrialBookingForm() {
   const baseId = useId()
@@ -127,28 +127,21 @@ export default function TrialBookingForm() {
         tabIndex={-1}
         role="status"
         aria-live="polite"
-        className="rounded-2xl border border-primary/20 bg-white p-8 text-center shadow-sm outline-none md:p-12"
+        className="border border-navy/10 bg-white p-8 text-center outline-none md:p-12"
       >
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-navy text-white">
           <Check className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900 md:text-3xl">Trial request ready</h2>
-        <p className="mx-auto mt-3 max-w-md text-gray-600">
+        <h2 className="font-display text-3xl font-medium text-navy md:text-4xl">Trial request ready</h2>
+        <p className="prose-body mx-auto mt-3 max-w-md">
           Your email draft should be open with the trial details filled in. Send it and we&apos;ll
           confirm your class within about 2 hours.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a
-            href="tel:+13176812424"
-            className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 py-3 font-bold text-white transition hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
+          <a href="tel:+13176812424" className="btn-primary">
             Call (317) 681-2424
           </a>
-          <button
-            type="button"
-            onClick={resetForm}
-            className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-primary px-6 py-3 font-bold text-primary transition hover:bg-primary/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
+          <button type="button" onClick={resetForm} className="btn-secondary">
             Book another trial
           </button>
         </div>
@@ -159,13 +152,13 @@ export default function TrialBookingForm() {
   const isSubmitting = status === 'submitting'
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-10">
+    <div className="border border-navy/10 bg-white p-6 md:p-10">
       <div className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Free trial</p>
-        <h2 id={`${baseId}-form-title`} className="mt-2 text-3xl font-bold text-gray-900">
+        <p className="eyebrow">Free trial</p>
+        <h2 id={`${baseId}-form-title`} className="mt-2 font-display text-3xl font-medium text-navy md:text-4xl">
           Quick registration
         </h2>
-        <p className="mt-2 text-gray-600">
+        <p className="prose-body mt-2">
           Tell us a little about the dancer and we&apos;ll help you pick the right first class.
         </p>
       </div>
@@ -193,8 +186,8 @@ export default function TrialBookingForm() {
         className="space-y-8"
       >
         <fieldset disabled={isSubmitting} className="space-y-3">
-          <legend className="text-base font-bold text-gray-900">
-            What age group? <span className="text-red-600">*</span>
+          <legend className="text-base font-semibold text-ink">
+            What age group? <span className="text-blush">*</span>
           </legend>
           <div
             className="grid grid-cols-2 gap-3 sm:grid-cols-3"
@@ -208,10 +201,10 @@ export default function TrialBookingForm() {
               return (
                 <label
                   key={option}
-                  className={`flex min-h-12 cursor-pointer items-center justify-center rounded-lg border-2 px-3 py-3 text-center text-sm font-semibold transition focus-within:ring-2 focus-within:ring-primary/40 ${
+                  className={`flex min-h-12 cursor-pointer items-center justify-center rounded-md border px-3 py-3 text-center text-sm font-semibold transition focus-within:ring-2 focus-within:ring-navy/20 ${
                     selected
-                      ? 'border-primary bg-primary/5 text-primary'
-                      : 'border-gray-200 bg-white text-gray-800 hover:border-primary/50'
+                      ? 'border-navy bg-navy/5 text-navy'
+                      : 'border-navy/15 bg-white text-ink hover:border-navy/40'
                   }`}
                 >
                   <input
@@ -238,8 +231,8 @@ export default function TrialBookingForm() {
         </fieldset>
 
         <fieldset disabled={isSubmitting} className="space-y-3">
-          <legend className="text-base font-bold text-gray-900">
-            What style interests you? <span className="text-red-600">*</span>
+          <legend className="text-base font-semibold text-ink">
+            What style interests you? <span className="text-blush">*</span>
           </legend>
           <div
             className="grid gap-2 sm:grid-cols-2"
@@ -253,19 +246,19 @@ export default function TrialBookingForm() {
               return (
                 <label
                   key={option}
-                  className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-3 text-sm font-medium transition focus-within:ring-2 focus-within:ring-primary/40 ${
+                  className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-md border px-4 py-3 text-sm font-medium transition focus-within:ring-2 focus-within:ring-navy/20 ${
                     selected
-                      ? 'border-primary bg-primary/5 text-primary'
-                      : 'border-gray-200 bg-white text-gray-800 hover:border-primary/50'
+                      ? 'border-navy bg-navy/5 text-navy'
+                      : 'border-navy/15 bg-white text-ink hover:border-navy/40'
                   }`}
                 >
                   <span
                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${
-                      selected ? 'border-primary' : 'border-gray-300'
+                      selected ? 'border-navy' : 'border-navy/25'
                     }`}
                     aria-hidden="true"
                   >
-                    {selected ? <span className="h-2 w-2 rounded-full bg-primary" /> : null}
+                    {selected ? <span className="h-2 w-2 rounded-full bg-navy" /> : null}
                   </span>
                   <input
                     type="radio"
@@ -292,8 +285,8 @@ export default function TrialBookingForm() {
 
         <div className="grid gap-6 md:grid-cols-2">
           <div className="md:col-span-2">
-            <label htmlFor={`${baseId}-student`} className="mb-2 block text-sm font-bold text-gray-900">
-              Student name <span className="text-red-600">*</span>
+            <label htmlFor={`${baseId}-student`} className="mb-2 block text-sm font-semibold text-ink">
+              Student name <span className="text-blush">*</span>
             </label>
             <input
               id={`${baseId}-student`}
@@ -320,8 +313,8 @@ export default function TrialBookingForm() {
           </div>
 
           <div>
-            <label htmlFor={`${baseId}-email`} className="mb-2 block text-sm font-bold text-gray-900">
-              Parent/guardian email <span className="text-red-600">*</span>
+            <label htmlFor={`${baseId}-email`} className="mb-2 block text-sm font-semibold text-ink">
+              Parent/guardian email <span className="text-blush">*</span>
             </label>
             <input
               id={`${baseId}-email`}
@@ -349,8 +342,8 @@ export default function TrialBookingForm() {
           </div>
 
           <div>
-            <label htmlFor={`${baseId}-phone`} className="mb-2 block text-sm font-bold text-gray-900">
-              Phone number <span className="text-red-600">*</span>
+            <label htmlFor={`${baseId}-phone`} className="mb-2 block text-sm font-semibold text-ink">
+              Phone number <span className="text-blush">*</span>
             </label>
             <input
               id={`${baseId}-phone`}
@@ -379,8 +372,8 @@ export default function TrialBookingForm() {
         </div>
 
         <div>
-          <label htmlFor={`${baseId}-notes`} className="mb-2 block text-sm font-bold text-gray-900">
-            Anything we should know? <span className="font-normal text-gray-500">(optional)</span>
+          <label htmlFor={`${baseId}-notes`} className="mb-2 block text-sm font-semibold text-ink">
+            Anything we should know? <span className="font-normal text-muted">(optional)</span>
           </label>
           <textarea
             id={`${baseId}-notes`}
@@ -397,10 +390,10 @@ export default function TrialBookingForm() {
         <div>
           <label
             htmlFor={`${baseId}-terms`}
-            className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition ${
+            className={`flex cursor-pointer items-start gap-3 rounded-md border p-4 transition ${
               errors.terms
-                ? 'border-red-300 bg-red-50'
-                : 'border-gray-200 bg-slate-50 hover:border-primary/40'
+                ? 'border-blush bg-blush-light'
+                : 'border-navy/15 bg-paper hover:border-navy/35'
             }`}
           >
             <input
@@ -416,15 +409,15 @@ export default function TrialBookingForm() {
               aria-invalid={Boolean(errors.terms)}
               aria-describedby={errors.terms ? `${baseId}-terms-error` : undefined}
               disabled={isSubmitting}
-              className="mt-1 h-4 w-4 shrink-0 accent-primary"
+              className="mt-1 h-4 w-4 shrink-0 accent-navy"
             />
-            <span className="text-sm text-gray-700">
+            <span className="text-sm text-muted">
               I agree to the{' '}
-              <Link href="/terms" className="font-bold text-primary underline-offset-2 hover:underline">
+              <Link href="/terms" className="font-semibold text-navy underline-offset-2 hover:underline">
                 Terms of Service
               </Link>{' '}
               and{' '}
-              <Link href="/privacy" className="font-bold text-primary underline-offset-2 hover:underline">
+              <Link href="/privacy" className="font-semibold text-navy underline-offset-2 hover:underline">
                 Privacy Policy
               </Link>
               .
@@ -440,7 +433,7 @@ export default function TrialBookingForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-4 text-lg font-bold text-white transition hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-70"
+          className="btn-primary w-full !py-4 text-base disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isSubmitting ? (
             <>

@@ -4,36 +4,40 @@ import Link from 'next/link'
 export default function FAQPage() {
   const categories = [
     {
-      title: 'Getting Started',
+      title: 'Getting started',
       questions: faqs.slice(0, 3),
     },
     {
-      title: 'Classes & Schedule',
+      title: 'Classes & schedule',
       questions: [
         {
           id: 100,
           question: 'How often should my child attend?',
-          answer: 'Once a week is a great starting point. Many students progress to twice weekly as they advance. It\'s totally flexible based on your schedule and goals.',
+          answer:
+            "Once a week is a great starting point. Many students progress to twice weekly as they advance. It's totally flexible based on your schedule and goals.",
         },
         {
           id: 101,
           question: 'Are classes year-round?',
-          answer: 'Yes! We offer classes year-round with minor breaks during holidays. Summer camps and special workshops are also available.',
+          answer:
+            'Yes! We offer classes year-round with minor breaks during holidays. Summer camps and special workshops are also available.',
         },
       ],
     },
     {
-      title: 'Billing & Enrollment',
+      title: 'Billing & enrollment',
       questions: [
         {
           id: 102,
           question: 'What payment methods do you accept?',
-          answer: 'We accept all major credit cards, debit cards, and ACH bank transfers. Online billing is coming soon!',
+          answer:
+            'We accept all major credit cards, debit cards, and ACH bank transfers. Online billing is coming soon!',
         },
         {
           id: 103,
           question: 'When is payment due?',
-          answer: 'Monthly payments are due on the 1st of each month. Class packages are paid upfront.',
+          answer:
+            'Monthly payments are due on the 1st of each month. Class packages are paid upfront.',
         },
       ],
     },
@@ -41,33 +45,38 @@ export default function FAQPage() {
 
   return (
     <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-r from-primary to-secondary text-white py-12 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 animate-fade-in">Frequently Asked Questions</h1>
-          <p className="text-xl text-white/90 animate-fade-in">Find answers to common questions about our classes and studio</p>
+      <section className="page-hero">
+        <div className="page-hero-inner text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blush-soft">FAQ</p>
+          <h1 className="mt-4 font-display text-4xl font-medium tracking-tight md:text-6xl">
+            Questions, answered
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">
+            Common notes about classes, enrollment, and life at the studio.
+          </p>
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          {categories.map((category, idx) => (
-            <div key={idx} className="mb-16 animate-fade-in">
-              <h2 className="text-2xl font-bold text-primary mb-8 pb-4 border-b-2 border-primary animate-fade-in">
+      <section className="section-pad bg-paper">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          {categories.map((category) => (
+            <div key={category.title} className="mb-14">
+              <h2 className="font-display text-2xl font-medium text-navy md:text-3xl">
                 {category.title}
               </h2>
-              <div className="space-y-4 animate-stagger">
+              <div className="mt-6 space-y-3">
                 {category.questions.map((faq) => (
                   <details
                     key={faq.id}
-                    className="group border border-gray-200 rounded-lg overflow-hidden hover:border-primary transition hover-lift"
+                    className="group border border-navy/10 bg-white/70 open:bg-white"
                   >
-                    <summary className="p-6 cursor-pointer font-bold text-lg flex justify-between items-center group-open:bg-primary/5 group-open:text-primary transition">
-                      <span>{faq.question}</span>
-                      <span className="text-2xl group-open:rotate-45 transition flex-shrink-0 ml-4">+</span>
+                    <summary className="cursor-pointer list-none px-6 py-5 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                      <div className="flex items-center justify-between gap-4">
+                        <span>{faq.question}</span>
+                        <span className="text-blush transition group-open:rotate-45">+</span>
+                      </div>
                     </summary>
-                    <div className="px-6 pb-6 text-gray-600 border-t border-gray-200 leading-relaxed">
+                    <div className="border-t border-navy/10 px-6 py-5 prose-body">
                       {faq.answer}
                     </div>
                   </details>
@@ -76,59 +85,41 @@ export default function FAQPage() {
             </div>
           ))}
 
-          {/* Contact Section */}
-          <div className="bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl p-8 md:p-12 mt-16 animate-fade-in">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6 animate-fade-in">Still Have Questions?</h2>
-            <p className="text-gray-700 mb-8 text-lg">
-              Didn't find the answer you're looking for? Our team is here to help!
+          <div className="border border-navy/10 bg-mist/50 p-8 md:p-10">
+            <h2 className="font-display text-2xl font-medium text-navy md:text-3xl">
+              Still have questions?
+            </h2>
+            <p className="prose-body mt-3">
+              We’re happy to help — reach out by phone or email anytime during studio hours.
             </p>
-            <div className="grid md:grid-cols-2 gap-6 animate-stagger">
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
               <a
                 href="tel:+13176812424"
-                className="p-6 bg-white rounded-lg border-2 border-primary hover:shadow-lg transition hover-lift"
+                className="border border-navy/15 bg-white p-5 transition hover:border-navy/35"
               >
-                <p className="text-sm text-gray-600 mb-2">Call Us</p>
-                <p className="text-2xl font-bold text-primary">(317) 681-2424</p>
-                <p className="text-sm text-gray-600 mt-2">Mon-Fri 4-8 PM • Sat 10 AM-2 PM</p>
+                <p className="text-xs uppercase tracking-[0.14em] text-muted">Call</p>
+                <p className="mt-2 font-display text-2xl text-navy">(317) 681-2424</p>
               </a>
               <Link
                 href="/contact"
-                className="p-6 bg-white rounded-lg border-2 border-primary hover:shadow-lg transition hover-lift"
+                className="border border-navy/15 bg-white p-5 transition hover:border-navy/35"
               >
-                <p className="text-sm text-gray-600 mb-2">Email Us</p>
-                <p className="text-xl font-bold text-primary break-all">taylor@vandydancecompany.com</p>
-                <p className="text-sm text-gray-600 mt-2">Response within 2 hours</p>
-              </Link>
-            </div>
-            <div className="mt-6">
-              <Link
-                href="/contact"
-                className="inline-block px-8 py-3 bg-primary text-white font-bold rounded-lg hover:bg-secondary transition hover-lift"
-              >
-                Contact Us →
+                <p className="text-xs uppercase tracking-[0.14em] text-muted">Email</p>
+                <p className="mt-2 font-display text-xl text-navy break-all">
+                  taylor@vandydancecompany.com
+                </p>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-gray-50 py-16 border-t">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-6 animate-fade-in">Ready to Start?</h2>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-stagger">
-            <Link
-              href="/trial"
-              className="px-8 py-3 bg-primary text-white font-bold rounded-lg hover:bg-secondary transition hover-lift"
-            >
-              Book Free Trial
-            </Link>
-            <Link
-              href="/classes"
-              className="px-8 py-3 border-2 border-primary text-primary font-bold rounded-lg hover:bg-primary/5 transition hover-lift"
-            >
-              View Classes
-            </Link>
+      <section className="border-t border-navy/10 bg-mist/40 py-16">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <h2 className="display-title text-3xl">Ready to start?</h2>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/trial" className="btn-primary">Book free trial</Link>
+            <Link href="/classes" className="btn-secondary">View classes</Link>
           </div>
         </div>
       </section>

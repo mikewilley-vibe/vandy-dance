@@ -1,236 +1,214 @@
 import Link from 'next/link'
-import { Star, Users, Trophy, Heart, Clock, ArrowRight } from 'lucide-react'
-import { testimonials, faqs } from '@/data/studio'
+import { ArrowRight } from 'lucide-react'
+import { faqs } from '@/data/studio'
 import ParentTestimonials from '@/components/ParentTestimonials'
-import StudentSpotlights from '@/components/StudentSpotlights'
+
+const styles = [
+  { name: 'Mommy & Me', desc: 'Ages 18mo–3 with a parent by their side' },
+  { name: 'Ballet', desc: 'Classical technique, grace, and discipline' },
+  { name: 'Jazz', desc: 'Upbeat energy and clean performance style' },
+  { name: 'Hip Hop', desc: 'Groove, freestyle, and self-expression' },
+  { name: 'Tap & Pom', desc: 'Rhythm, precision, and team spirit' },
+  { name: 'Zumba', desc: 'A joyful fitness party for all ages' },
+]
 
 export default function Home() {
   return (
     <div>
-      {/* Hero Section - Immediate Value */}
-      <section className="relative bg-gradient-to-br from-primary via-secondary to-blue-600 text-white overflow-hidden pt-12 pb-20 md:pt-24 md:pb-32" style={{backgroundImage: `url(/instructors/herofade.jpg)`, backgroundSize: 'cover', backgroundPosition: 'top center', backgroundAttachment: 'fixed'}}>
-        {/* Background overlay for readability */}
-        <div className="absolute inset-0 bg-black/40 opacity-100"></div>
-        {/* Gradient decoration overlay */}
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-secondary to-transparent rounded-full blur-3xl"></div>
+      {/* Full-bleed photo hero — brand first */}
+      <section className="relative flex min-h-[88vh] items-end overflow-hidden text-white md:min-h-[92vh]">
+        <div className="absolute inset-0 animate-soft-reveal">
+          <img
+            src="/instructors/herofade.jpg"
+            alt=""
+            className="h-full w-full object-cover object-top"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/55 to-navy/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/70 via-transparent to-transparent" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <h1 className="text-5xl md:text-6xl font-bold leading-tight animate-fade-in-up">
-                Dance Your Way to Confidence
-              </h1>
-              <p className="text-xl md:text-2xl text-white/90">
-                Training confident, disciplined dancers in a supportive community.
-              </p>
-              <p className="text-lg text-white/80">
-                From first steps to professional dreams—all ages, all levels welcome.
-              </p>
-
-              {/* Primary CTAs Above the Fold */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Link
-                  href="/trial"
-                  className="px-8 py-4 bg-white text-primary font-bold rounded-lg hover:bg-gray-100 transition flex items-center justify-center gap-2 text-lg"
-                >
-                  Book a Trial Class
-                  <ArrowRight size={20} />
-                </Link>
-                <Link
-                  href="/classes"
-                  className="px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-primary transition flex items-center justify-center gap-2 text-lg"
-                >
-                  View Schedule
-                  <ArrowRight size={20} />
-                </Link>
-              </div>
-
-              {/* Secondary CTAs */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-4">
-                <Link
-                  href="/instructors"
-                  className="text-white hover:text-gray-100 underline font-semibold transition"
-                >
-                  Meet Our Instructors →
-                </Link>
-              </div>
-
-              {/* Trust indicators */}
-              <div className="pt-6 border-t border-white/30">
-                <div className="flex items-center gap-2 text-sm font-semibold">
-                  <Star size={18} className="text-yellow-300" />
-                  <span>Free trial class • No commitment needed</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Hero Image */}
-            <div className="hidden md:block">
-              <img 
-                src="/hero.jpg" 
-                alt="Vandy Dance Company studio" 
-                className="w-full h-96 object-cover rounded-2xl shadow-2xl"
-              />
+        <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-28 sm:px-6 md:pb-24 md:pt-32 lg:px-8">
+          <div className="max-w-2xl animate-fade-in-up">
+            <p className="font-display text-4xl font-medium tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+              Vandy Dance
+            </p>
+            <h1 className="mt-5 font-display text-2xl font-normal leading-snug text-white/95 sm:text-3xl md:text-4xl">
+              Confidence grows here.
+            </h1>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-white/80 md:text-lg">
+              A neighborhood studio in Greenwood where dancers of every age train with care, craft, and joy.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/trial" className="btn-on-dark">
+                Book a free trial
+                <ArrowRight size={18} />
+              </Link>
+              <Link href="/classes" className="btn-on-dark-outline">
+                View the schedule
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Quick Benefits Section */}
-      <section className="py-16 md:py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 animate-fade-in">Why Choose Vandy Dance?</h2>
-          <div className="grid md:grid-cols-4 gap-8 animate-stagger">
+      {/* Why — one idea, calm list */}
+      <section className="section-pad bg-paper">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">Why families stay</p>
+            <h2 className="display-title mt-3 text-3xl md:text-5xl">
+              Small studio. Real attention.
+            </h2>
+            <p className="prose-body mt-4 text-lg">
+              Led by the Fab Five cousins, Vandy Dance is built around supportive teaching, personal growth, and a community that feels like home.
+            </p>
+          </div>
+
+          <div className="mx-auto mt-14 grid max-w-4xl gap-10 md:grid-cols-3 animate-stagger">
             {[
               {
-                icon: <Heart className="w-8 h-8" />,
-                title: "Build Confidence",
-                desc: "Supportive environment where every student can shine",
+                title: 'Supportive coaching',
+                desc: 'Every student is seen, challenged, and encouraged — not lost in a crowd.',
               },
               {
-                icon: <Users className="w-8 h-8" />,
-                title: "Expert Teachers",
-                desc: "Experienced instructors passionate about dance",
+                title: 'Craft that lasts',
+                desc: 'Technique, discipline, and artistry that carry far beyond the studio walls.',
               },
               {
-                icon: <Trophy className="w-8 h-8" />,
-                title: "Real Progress",
-                desc: "Develop discipline and skills you'll use for life",
+                title: 'Room to belong',
+                desc: 'From first steps to pre-professional work, there is a place for every dancer.',
               },
-              {
-                icon: <Clock className="w-8 h-8" />,
-                title: "Flexible Schedule",
-                desc: "Classes for every age and experience level",
-              },
-            ].map((benefit, i) => (
-              <div key={i} className="text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-md transition hover-lift">
-                <div className="flex justify-center mb-4 text-primary">
-                  {benefit.icon}
-                </div>
-                <h3 className="font-bold text-lg mb-2">{benefit.title}</h3>
-                <p className="text-gray-600 text-sm">{benefit.desc}</p>
+            ].map((item) => (
+              <div key={item.title} className="text-center md:text-left">
+                <div className="mx-auto mb-4 h-px w-10 bg-blush md:mx-0" />
+                <h3 className="font-display text-2xl font-medium text-navy">{item.title}</h3>
+                <p className="prose-body mt-3">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Classes Overview */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 animate-fade-in">Dance Styles for Everyone</h2>
-            <p className="text-gray-600 text-lg animate-fade-in" style={{animationDelay: '0.2s'}}>From classic ballet to modern hip hop</p>
+      {/* Atmosphere band with photograph */}
+      <section className="relative overflow-hidden">
+        <div className="grid md:grid-cols-2">
+          <div className="relative min-h-[320px] md:min-h-[480px]">
+            <img
+              src="/hero.jpg"
+              alt="Inside the Vandy Dance Company studio"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
           </div>
-
-          <div className="grid md:grid-cols-3 gap-6 mb-12 animate-stagger">
-            {[
-              { icon: '👶', name: 'Mommy & Me', desc: 'Ages 18mo-3yo with parents' },
-              { icon: '🩰', name: 'Ballet', desc: 'Classic technique and grace' },
-              { icon: '🎵', name: 'Jazz', desc: 'Upbeat rhythm and fun movement' },
-              { icon: '🎤', name: 'Hip Hop', desc: 'Modern style and self-expression' },
-              { icon: '🎉', name: 'Tap & Pom', desc: 'Rhythm and choreography' },
-              { icon: '💃', name: 'Zumba', desc: 'Fitness party with Latin rhythms' },
-            ].map((style, i) => (
-              <div key={i} className="p-6 text-center bg-gradient-to-br from-primary/10 to-secondary/10 rounded-xl hover:shadow-lg transition hover-lift">
-                <p className="text-4xl mb-2">{style.icon}</p>
-                <h3 className="font-bold text-lg">{style.name}</h3>
-                <p className="text-gray-600 text-sm">{style.desc}</p>
-              </div>
-            ))}
+          <div className="flex items-center bg-navy px-8 py-16 text-white sm:px-12 md:px-16 md:py-20">
+            <div className="max-w-md animate-fade-in-up">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blush-soft">
+                Downtown Greenwood
+              </p>
+              <h2 className="mt-4 font-display text-3xl font-medium leading-tight md:text-4xl">
+                A studio with warmth in every class.
+              </h2>
+              <p className="mt-4 text-white/75 leading-relaxed">
+                Ballet, jazz, hip hop, tap, pom, Zumba, and Mommy &amp; Me — taught with patience, professionalism, and family values.
+              </p>
+              <Link href="/about" className="btn-on-dark mt-8">
+                Our story
+                <ArrowRight size={18} />
+              </Link>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="text-center">
-            <Link
-              href="/classes"
-              className="inline-block px-8 py-4 bg-primary text-white font-bold rounded-lg hover:bg-secondary transition text-lg animate-scale-in"
-            >
-              Explore All Classes →
+      {/* Dance styles — typographic, no emoji cards */}
+      <section className="section-pad bg-mist/60">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow">What we teach</p>
+              <h2 className="display-title mt-3 text-3xl md:text-5xl">Styles for every season of dancer</h2>
+            </div>
+            <Link href="/classes" className="btn-primary shrink-0">
+              Explore all classes
+              <ArrowRight size={18} />
             </Link>
           </div>
-        </div>
-      </section>
 
-      {/* Testimonials Section - Social Proof */}
-      <section className="py-16 md:py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 animate-fade-in">What Parents & Students Say</h2>
-          <div className="grid md:grid-cols-2 gap-8 animate-stagger">
-            {testimonials.map((testimonial) => (
-              <div key={testimonial.id} className="bg-white p-8 rounded-xl shadow-sm hover-lift hover:shadow-lg transition">
-                <div className="flex gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} size={18} className="fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-gray-700 mb-4 italic">"{testimonial.quote}"</p>
-                <p className="font-semibold text-gray-900">— {testimonial.name}</p>
+          <div className="mt-12 divide-y divide-navy/10 border-y border-navy/10 animate-stagger">
+            {styles.map((style) => (
+              <div
+                key={style.name}
+                className="grid gap-2 py-6 transition md:grid-cols-[220px_1fr] md:items-baseline md:gap-10"
+              >
+                <h3 className="font-display text-2xl font-medium text-navy md:text-3xl">
+                  {style.name}
+                </h3>
+                <p className="prose-body text-base md:text-lg">{style.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Student Spotlights - Social Proof with Success Stories */}
-      <StudentSpotlights />
-
-      {/* Parent Testimonials - Enhanced Social Proof */}
       <ParentTestimonials />
 
-      {/* Call to Action Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-r from-primary to-secondary text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Start Your Dance Journey?</h2>
-          <p className="text-xl mb-8 text-white/90">
-            Your first class is FREE. No credit card required. Join our community today!
+      {/* Soft CTA */}
+      <section className="relative overflow-hidden bg-navy py-20 text-white md:py-28">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-30"
+          style={{
+            backgroundImage:
+              'radial-gradient(ellipse at 20% 80%, #b8777a 0%, transparent 45%), radial-gradient(ellipse at 90% 10%, #2d4f6e 0%, transparent 40%)',
+          }}
+        />
+        <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blush-soft">
+            Start gently
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/trial"
-              className="px-8 py-4 bg-white text-primary font-bold rounded-lg hover:bg-gray-100 transition text-lg"
-            >
-              Book Free Trial
+          <h2 className="mt-4 font-display text-3xl font-medium md:text-5xl">
+            Your first class is on us.
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">
+            No credit card. No pressure. Just come dance and see if the room feels right.
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/trial" className="btn-on-dark">
+              Book free trial
             </Link>
-            <Link
-              href="/enroll"
-              className="px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-primary transition text-lg"
-            >
-              Enroll Now
+            <Link href="/enroll" className="btn-on-dark-outline">
+              Enroll now
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Quick FAQ */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">Questions? We've Got Answers</h2>
-          <div className="space-y-4">
+      {/* FAQ teaser */}
+      <section className="section-pad bg-paper">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="eyebrow">Questions</p>
+            <h2 className="display-title mt-3 text-3xl md:text-4xl">A few things parents ask first</h2>
+          </div>
+          <div className="mt-12 space-y-3">
             {faqs.slice(0, 3).map((faq) => (
               <details
                 key={faq.id}
-                className="group border border-gray-200 rounded-lg overflow-hidden hover:border-primary transition"
+                className="group border border-navy/10 bg-white/60 open:bg-white"
               >
-                <summary className="p-6 cursor-pointer font-bold flex justify-between items-center group-open:bg-primary/5">
-                  <span>{faq.question}</span>
-                  <span className="text-primary text-2xl group-open:rotate-45 transition">+</span>
+                <summary className="cursor-pointer list-none px-6 py-5 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                  <div className="flex items-center justify-between gap-4">
+                    <span>{faq.question}</span>
+                    <span className="text-blush transition group-open:rotate-45">+</span>
+                  </div>
                 </summary>
-                <div className="px-6 pb-6 text-gray-600 border-t border-gray-200">
+                <div className="border-t border-navy/10 px-6 py-5 prose-body">
                   {faq.answer}
                 </div>
               </details>
             ))}
           </div>
-
-          <div className="text-center mt-10">
-            <Link
-              href="/faq"
-              className="inline-block px-8 py-3 text-primary font-bold hover:text-secondary transition"
-            >
-              View All FAQs →
+          <div className="mt-8 text-center">
+            <Link href="/faq" className="text-sm font-semibold text-navy underline-offset-4 hover:underline">
+              View all FAQs
             </Link>
           </div>
         </div>

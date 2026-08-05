@@ -1,40 +1,38 @@
 'use client'
 
-import Link from 'next/link'
 import { MessageCircle, Phone, Mail } from 'lucide-react'
 
 export default function MobileContactMethods() {
   const methods = [
     {
       name: 'WhatsApp',
-      description: 'Message us on WhatsApp for quick responses',
+      description: 'Quick questions, quick replies',
       link: 'https://wa.me/13176812424?text=Hi%20Vandy%20Dance!%20I%20have%20a%20question%20about%20your%20classes.',
       icon: MessageCircle,
-      color: 'bg-green-500 hover:bg-green-600',
     },
     {
       name: 'Phone',
-      description: 'Call us during business hours',
+      description: 'Call during studio hours',
       link: 'tel:+13176812424',
       icon: Phone,
-      color: 'bg-blue-500 hover:bg-blue-600',
     },
     {
       name: 'Email',
-      description: 'Send us an email anytime',
-      link: 'mailto:vandydancecompany@gmail.com',
+      description: 'Write anytime — we respond soon',
+      link: 'mailto:taylor@vandydancecompany.com',
       icon: Mail,
-      color: 'bg-purple-500 hover:bg-purple-600',
     },
   ]
 
   return (
-    <section className="py-12 px-4 bg-gradient-to-br from-blue-50 to-white">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold text-center text-gray-900 mb-3">Quick Contact Methods</h2>
-        <p className="text-center text-gray-600 mb-10">Reach out to us in the way that works best for you</p>
+    <section className="section-pad bg-mist/50">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="text-center">
+          <p className="eyebrow">Reach us</p>
+          <h2 className="display-title mt-3 text-3xl md:text-4xl">Choose the easiest way</h2>
+        </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
           {methods.map((method) => {
             const Icon = method.icon
             return (
@@ -43,36 +41,34 @@ export default function MobileContactMethods() {
                 href={method.link}
                 target={method.link.startsWith('http') ? '_blank' : undefined}
                 rel={method.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className={`${method.color} text-white p-6 rounded-xl transition-all duration-200 transform hover:scale-105 hover:shadow-lg`}
+                className="border border-navy/10 bg-white p-6 text-center transition hover:border-navy/30"
               >
-                <div className="flex items-center justify-center mb-3">
-                  <Icon className="w-8 h-8" />
-                </div>
-                <h3 className="text-xl font-bold text-center mb-2">{method.name}</h3>
-                <p className="text-sm text-center opacity-90">{method.description}</p>
+                <Icon className="mx-auto h-6 w-6 text-blush" />
+                <h3 className="mt-4 font-display text-2xl font-medium text-navy">{method.name}</h3>
+                <p className="prose-body mt-2 text-sm">{method.description}</p>
               </a>
             )
           })}
         </div>
 
-        <div className="mt-12 bg-white rounded-xl border-2 border-blue-100 p-6">
-          <h3 className="text-xl font-bold text-gray-900 mb-4">📞 Studio Hours</h3>
-          <div className="grid gap-3 md:grid-cols-2">
+        <div className="mt-10 border border-navy/10 bg-white/70 p-6 md:p-8">
+          <h3 className="font-display text-2xl font-medium text-navy">Studio hours</h3>
+          <div className="mt-4 grid gap-4 text-sm md:grid-cols-2">
             <div>
-              <p className="font-semibold text-gray-900">Monday - Friday</p>
-              <p className="text-gray-600">4:00 PM - 8:00 PM</p>
+              <p className="font-semibold text-ink">Monday – Friday</p>
+              <p className="text-muted">4:00 PM – 8:00 PM</p>
             </div>
             <div>
-              <p className="font-semibold text-gray-900">Saturday</p>
-              <p className="text-gray-600">10:00 AM - 2:00 PM</p>
+              <p className="font-semibold text-ink">Saturday</p>
+              <p className="text-muted">10:00 AM – 2:00 PM</p>
             </div>
             <div>
-              <p className="font-semibold text-gray-900">Phone</p>
-              <p className="text-gray-600">317-681-2424</p>
+              <p className="font-semibold text-ink">Phone</p>
+              <p className="text-muted">(317) 681-2424</p>
             </div>
             <div>
-              <p className="font-semibold text-gray-900">Location</p>
-              <p className="text-gray-600">249 N Madison Ave, Greenwood, IN</p>
+              <p className="font-semibold text-ink">Location</p>
+              <p className="text-muted">249 N Madison Ave, Greenwood, IN</p>
             </div>
           </div>
         </div>
